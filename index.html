@@ -3,10 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SplashShip</title>
+    <title>SplashShip | Shipping Made Simple</title>
+    <meta name="description" content="SplashShip makes parcel, freight and ocean cargo shipping simple, safe and reliable.">
+    <meta name="theme-color" content="#0077b6">
+    <link rel="icon" href="splashshiplogo.png">
 
     <!-- Bootstrap CSS-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Material Symbols + Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
@@ -20,7 +28,7 @@
         <!-- logo-->
       <a class="navbar-brand fw-bold d-flex align-items-center" href="#home">
         <img src="splashshiplogo.png" alt="SplashShip Logo"
-        style="height:60px; width:60px; border-radius:50%; object-fit:cover; margin-right:8px;"> SplashShip
+        class="brand-logo"> SplashShip
       </a>
 
 
@@ -39,24 +47,23 @@
       </div>
     </nav>
 
+    <main>
     <header id="home" class="hero d-flex align-items-center">
       <div class="container text-center text-white">
-        <h1 class="display-5 fw-bold" style="font-size: 3.5rem;"> Fast, Safe, and Reliable Shipping </h1>
-        <h1 class="display-5 fw-bold"  style="font-size: 2.5rem;">Ship with Confidence Today! 5x a week!</h1>
+        <span class="hero-kicker">YOUR JOURNEY STARTS HERE</span>
+        <h1 class="display-5 fw-bold">Fast, Safe, and Reliable Shipping</h1>
         <p class="lead">From the port to your porch, we move your world with care.</p>
-        <a href="#contact" class="btn btn-light btn-lg mt-2">Get a Free Quote</a>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-light btn-lg mt-2 quote-trigger" data-bs-toggle="modal" data-bs-target="#quoteModal">Get a Free Quote <span class="material-symbols-rounded align-middle ms-1">arrow_forward</span></button>
+          <a href="#tracking" class="btn btn-outline-light btn-lg mt-2">Track a Package</a>
+        </div>
+        <div class="hero-trust"><span class="material-symbols-rounded">schedule</span> Flexible delivery options <span class="trust-dot">•</span> <span class="material-symbols-rounded">public</span> Local &amp; international shipping</div>
       </div>
-
-      <!-- wave-->
-      <div class="waves" aria-hidden="true">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0,64 C240,120 480,8 720,32 C960,56 1200,120 1440,88 L1440,120 L0,120 Z"></path>
-        </svg>
-      </div>
+      <div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,64 C240,120 480,8 720,32 C960,56 1200,120 1440,88 L1440,120 L0,120 Z"></path></svg></div>
     </header>
 
     <!-- Services -->
-    <section id="services" class="py-5 bg-light">
+    <section id="services" class="py-5 bg-light reveal">
       <div class="container">
         <div class="text-center mb-4">
           <h2 class="fw-bold">Our Services</h2>
@@ -65,30 +72,59 @@
 
         <div class="row g-4">
           <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0">
+            <button type="button" class="card service-card h-100 shadow-sm border-0 text-center" data-service="parcel" data-bs-toggle="modal" data-bs-target="#quoteModal" aria-label="Get a parcel shipping estimate">
               <div class="card-body text-center">
-                <div class="icon-circle mb-3">📦</div>
+                <div class="icon-circle mb-3"><span class="material-symbols-rounded">inventory_2</span></div>
                 <h5 class="card-title">Parcel Shipping</h5>
-                <p class="card-text">Quick door‑to‑door delivery for small packages and personal items.</p>
+                <span class="service-hint"><span class="material-symbols-rounded">touch_app</span> Explore service</span>
+                <p class="card-text">Quick door‑to‑door delivery for small packages and personal items.</p><span class="delivery-time"><span class="material-symbols-rounded">schedule</span> Typical: 2–5 business days</span>
               </div>
-            </div>
+            </button>
           </div>
           <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0">
+            <button type="button" class="card service-card h-100 shadow-sm border-0 text-center" data-service="freight" data-bs-toggle="modal" data-bs-target="#quoteModal" aria-label="Get a freight shipping estimate">
               <div class="card-body text-center">
-                <div class="icon-circle mb-3">🚚</div>
+                <div class="icon-circle mb-3"><span class="material-symbols-rounded">local_shipping</span></div>
                 <h5 class="card-title">Freight &amp; Pallets</h5>
-                <p class="card-text">Affordable freight for bulk goods with live tracking updates.</p>
+                <span class="service-hint"><span class="material-symbols-rounded">touch_app</span> Explore service</span>
+                <p class="card-text">Affordable freight for bulk goods with live tracking updates.</p><span class="delivery-time"><span class="material-symbols-rounded">schedule</span> Typical: 5–10 business days</span>
               </div>
-            </div>
+            </button>
           </div>
           <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0">
+            <button type="button" class="card service-card h-100 shadow-sm border-0 text-center" data-service="ocean" data-bs-toggle="modal" data-bs-target="#quoteModal" aria-label="Get an ocean cargo estimate">
               <div class="card-body text-center">
-                <div class="icon-circle mb-3">🛳️</div>
+                <div class="icon-circle mb-3"><span class="material-symbols-rounded">directions_boat</span></div>
                 <h5 class="card-title">Ocean Cargo</h5>
-                <p class="card-text">Full or shared containers for international sea shipments.</p>
+                <span class="service-hint"><span class="material-symbols-rounded">touch_app</span> Explore service</span>
+                <p class="card-text">Full or shared containers for international sea shipments.</p><span class="delivery-time"><span class="material-symbols-rounded">schedule</span> Typical: 2–4 weeks</span>
               </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Package tracking preview -->
+    <section id="tracking" class="tracking-section py-5 reveal">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <span class="section-kicker">STAY IN THE LOOP</span>
+            <h2 class="fw-bold">Track your package</h2>
+            <p class="text-muted">Know where your shipment is and what happens next. Try the sample tracking number to preview the journey.</p>
+            <form id="trackingForm" class="tracking-form">
+              <label for="trackingNumber" class="form-label fw-semibold">Tracking number</label>
+              <div class="input-group"><input id="trackingNumber" class="form-control" value="SS-2048-7391" aria-label="Tracking number"><button class="btn btn-ocean" type="submit">Track <span class="material-symbols-rounded align-middle">arrow_forward</span></button></div>
+              <small class="text-muted">Sample number: SS-2048-7391</small>
+            </form>
+          </div>
+          <div class="col-lg-7">
+            <div id="trackingResult" class="tracking-card" aria-live="polite">
+              <div class="tracking-card-top"><div><small>SHIPMENT STATUS</small><h3>On its way</h3></div><span class="status-pill">In transit</span></div>
+              <p class="tracking-route"><span class="material-symbols-rounded">flight_takeoff</span> Miami, FL <span class="route-dash"></span><span class="material-symbols-rounded">location_on</span> Kingston, Jamaica</p>
+              <div class="tracking-progress"><div class="progress-step complete"><span class="material-symbols-rounded">inventory_2</span><strong>Order received</strong><small>Dec 16</small></div><div class="progress-step complete"><span class="material-symbols-rounded">warehouse</span><strong>Processed</strong><small>Dec 17</small></div><div class="progress-step active"><span class="material-symbols-rounded">local_shipping</span><strong>In transit</strong><small>Dec 19</small></div><div class="progress-step"><span class="material-symbols-rounded">home_pin</span><strong>Delivered</strong><small>Estimated Dec 22</small></div></div>
+              <p class="tracking-footnote"><span class="material-symbols-rounded">info</span> Tracking details shown are an interactive sample for this portfolio project.</p>
             </div>
           </div>
         </div>
@@ -96,7 +132,7 @@
     </section>
 
     <!-- About -->
-    <section id="about" class="py-5">
+    <section id="about" class="py-5 reveal">
       <div class="container">
         <div class="row align-items-center g-4">
           <div class="col-lg-6">
@@ -113,13 +149,14 @@
             </ul>
           </div>
           <div class="col-lg-6">
-            <!-- logo image-->
-            <div class="col-lg-11 text-center">
-              <img src="splashshiplogo.png" alt="SplashShip Logo"
-                class="img-fluid rounded-circle shadow-sm"
-                style="max-width: 250px; border: 4px solid #0096c7;">
-            </div>
-
+            <div class="route-panel">
+              <div class="route-panel-heading"><span class="material-symbols-rounded">public</span><div><strong>Shipping beyond borders</strong><small>Connecting people, places and possibilities</small></div></div>
+              <div class="route-stats">
+                <div><span class="material-symbols-rounded">location_on</span><strong>Kingston</strong><small>Local collection</small></div>
+                <div><span class="material-symbols-rounded">flight_takeoff</span><strong>Caribbean</strong><small>Regional routes</small></div>
+                <div><span class="material-symbols-rounded">language</span><strong>Worldwide</strong><small>Global destinations</small></div>
+              </div>
+              <div class="route-line"><span></span><span></span><span></span></div>
             </div>
           </div>
         </div>
@@ -127,7 +164,7 @@
     </section>
 
     <!-- How It Works -->
-    <section id="how" class="py-5 bg-light">
+    <section id="how" class="py-5 bg-light reveal">
       <div class="container">
         <div class="text-center mb-4">
           <h2 class="fw-bold">How It Works</h2>
@@ -161,7 +198,7 @@
     </section>
 
    <!-- Contact -->
-<section id="contact" class="contact-bg text-white">
+<section id="contact" class="contact-bg text-white reveal">
   <div class="container py-5">
     <div class="text-center mb-5">
       <h2 class="display-5 fw-bold text-uppercase" style="letter-spacing: 1px;">Contact Us</h2>
@@ -195,29 +232,92 @@
 </section>
 
 
+<!-- Quote calculator: illustrative demo only; no live shipping rates are connected. -->
+<div class="modal fade" id="quoteModal" tabindex="-1" aria-labelledby="quoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content quote-modal">
+      <div class="modal-header border-0 pb-0">
+        <div>
+          <span class="eyebrow">QUICK ESTIMATE</span>
+          <h2 class="modal-title fs-3 fw-bold mt-1" id="quoteModalLabel">Estimate your shipping</h2>
+          <p class="text-muted mb-0">Get an estimate based on your shipment details.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-4">
+        <form id="quoteForm">
+          <div class="mb-3">
+            <label for="shippingType" class="form-label">What are you shipping?</label>
+            <select id="shippingType" class="form-select">
+              <option value="parcel">Parcel / small package</option>
+              <option value="freight">Freight / pallet</option>
+              <option value="ocean">Ocean cargo</option>
+            </select>
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <label for="packageWeight" class="form-label">Weight (lb)</label>
+              <input type="number" min="1" max="500" value="5" id="packageWeight" class="form-control" required>
+            </div>
+            <div class="col-6">
+              <label for="destination" class="form-label">Destination</label>
+              <select id="destination" class="form-select">
+                <option value="local">Kingston / local</option>
+                <option value="regional">Caribbean</option>
+                <option value="international">United States</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-ocean w-100 mt-4" type="submit">Calculate estimate <span class="material-symbols-rounded align-middle ms-1">calculate</span></button>
+        </form>
+        <div id="quoteResult" class="quote-result mt-3" aria-live="polite">
+          <div class="d-flex align-items-center gap-2 text-muted small"><span class="material-symbols-rounded">info</span> Enter your details to see an example estimate.</div>
+        </div>
+        <p class="small text-muted mt-3 mb-0">Estimates are illustrative. Final pricing may vary by dimensions, customs, handling and route.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </main>
+
+  <!-- Friendly airplane chat assistant -->
+  <div class="chat-widget">
+    <div id="chatPanel" class="chat-panel" hidden>
+      <div class="chat-header"><div><strong>Skylo, your shipping helper</strong><small>Here to point you in the right direction</small></div><button type="button" id="closeChat" aria-label="Minimize chat"><span class="material-symbols-rounded">keyboard_arrow_down</span></button></div>
+      <div class="chat-messages" id="chatMessages"><div class="chat-bubble bot-message">Hi there! I'm Skylo. Need help choosing a shipping service or checking delivery times?</div></div>
+      <div class="chat-quick-actions"><button type="button" data-chat="services">View services</button><button type="button" data-chat="delivery">Delivery times</button><button type="button" data-chat="quote">Get a quote</button></div>
+      <form id="chatForm" class="chat-input-row"><input id="chatInput" placeholder="Ask Sky a question..." aria-label="Message Sky"><button type="submit" aria-label="Send message"><span class="material-symbols-rounded">send</span></button></form>
+    </div>
+    <button type="button" id="chatToggle" class="chat-toggle" aria-label="Chat with Skylo" aria-expanded="false">
+      <svg class="plane-mascot" viewBox="0 0 120 90" role="img" aria-label="Animated friendly airplane mascot"><path class="plane-body" d="M60 5 C66 5 70 12 72 23 L78 48 L108 63 Q113 66 109 71 L104 75 L76 66 L72 79 Q70 85 64 85 L60 78 L56 85 Q50 85 48 79 L44 66 L16 75 L11 71 Q7 66 12 63 L42 48 L48 23 C50 12 54 5 60 5Z"/><path class="plane-wing" d="M48 47 L60 33 L72 47 L68 59 L60 54 L52 59Z"/><ellipse cx="56" cy="40" rx="3.3" ry="4.2" class="plane-eye"/><ellipse cx="65" cy="40" rx="3.3" ry="4.2" class="plane-eye"/><path d="M56 47 Q60 52 65 47" class="plane-smile"/></svg>
+      <span class="chat-toggle-label">Chat with Skylo</span>
+    </button>
+  </div>
+
   <!-- Footer -->
 <footer class="py-4 bg-ocean text-white">
   <div class="container text-center text-sm-start">
     <div class="row gy-3 align-items-center">
 
       <!-- Contact Info -->
-      <div class="col-sm-6 col-lg-4">
-        <h5 class="fw-bold mb-2">Contact Us</h5>
-        <p class="mb-1">☎️ 123-4444</p>
-        <p class="mb-1">🏠 123 Sunshine Ave, Kingston</p>
+      <div class="col-sm-6 col-lg-4 footer-info">
+        <h5 class="fw-bold mb-3">Contact Us</h5>
+        <p class="footer-detail"><span class="material-symbols-rounded">call</span><span><small>Call our team</small><strong>123-4444</strong></span></p>
+        <p class="footer-detail"><span class="material-symbols-rounded">location_on</span><span><small>Visit us</small><strong>123 Sunshine Ave, Kingston</strong></span></p>
       </div>
 
       <!-- Business Hours -->
-      <div class="col-sm-6 col-lg-4">
-        <h5 class="fw-bold mb-2">Business Hours</h5>
-        <p class="mb-1">📅 Mon – Fri: 9:00 AM – 6:00 PM</p>
-        <p class="mb-0">📅 Sat – Sun: 8:00 AM – 5:00 PM</p>
+      <div class="col-sm-6 col-lg-4 footer-info">
+        <h5 class="fw-bold mb-3">Business Hours</h5>
+        <p class="footer-detail"><span class="material-symbols-rounded">schedule</span><span><small>Monday – Friday</small><strong>9:00 AM – 6:00 PM</strong></span></p>
+        <p class="footer-detail"><span class="material-symbols-rounded">weekend</span><span><small>Saturday – Sunday</small><strong>8:00 AM – 5:00 PM</strong></span></p>
       </div>
 
       <!-- Copyright + Button -->
       <div class="col-lg-4 text-sm-end text-center mt-3 mt-sm-0">
         <small>&copy; <span id="year"></span> SplashShip</small><br>
-        <a href="#home" class="btn btn-sm btn-light mt-2">Back to top</a>
+        <a href="#home" class="btn btn-sm btn-light mt-2 back-to-top">Back to top <span class="material-symbols-rounded align-middle">north</span></a>
       </div>
 
     </div>
